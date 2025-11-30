@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Logo styling to remove white background */
+.logo-image {
+  /* Remove white background using multiply blend mode */
+  /* This makes white areas transparent while preserving colors */
+  mix-blend-mode: multiply;
+  background: transparent;
+  /* Ensure crisp rendering */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+:root {
+  --brand-gold: #d4af37;
+  --brand-amber: #f6c76e;
+  --brand-deep: #1f1b12;
+  --sand-base: #fdf7ed;
+  --sand-accent: #fff4de;
+  --text-primary: #1f2937;
+  --text-muted: #6b7280;
+  --card-shadow: 0 20px 60px rgba(20, 20, 20, 0.08);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--sand-base);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.12), transparent 50%),
+    radial-gradient(circle at 80% 0%, rgba(255, 209, 142, 0.35), transparent 55%),
+    var(--sand-base);
+}
+
+.page-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1rem, 2vw, 2.5rem) clamp(1rem, 3vw, 3rem) 3rem;
+}
+
+.page-transition {
+  animation: pageFade 0.45s ease-out;
+}
+
+.background-glow {
+  position: absolute;
+  inset: -20% auto auto -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+  filter: blur(20px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.background-glow--right {
+  inset: auto -5% -10% auto;
+}
+
+.bg-page {
+  background: radial-gradient(circle at 25% 20%, rgba(212, 175, 55, 0.08), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(255, 214, 165, 0.2), transparent 40%),
+    var(--sand-base);
+}
+
+.tab-panel {
+  animation: fadeSlide 0.45s ease;
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform, box-shadow;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 50px rgba(31, 41, 55, 0.08);
+}
+
+.nav-link {
+  position: relative;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-gold), var(--brand-amber));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--brand-gold);
+}
+
+.nav-link--active {
+  color: var(--brand-gold);
+  border-color: transparent;
+}
+
+.nav-link--active::after {
+  transform: scaleX(1);
+}
+
+.btn-soft {
+  background: linear-gradient(120deg, rgba(212, 175, 55, 0.12), rgba(255, 209, 142, 0.08));
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: border 0.25s ease, background 0.25s ease;
+}
+
+.btn-soft:hover {
+  border-color: rgba(212, 175, 55, 0.6);
+  background: rgba(212, 175, 55, 0.18);
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Alternative: If multiply doesn't work well, use screen blend mode on dark backgrounds */
+@media (prefers-color-scheme: light) {
+  .logo-image {
+    mix-blend-mode: multiply;
+  }
+}
